@@ -173,5 +173,69 @@
   "tries": {
    "facebook": 1
   }
+ },
+ {
+  "url": "https://github.com/dawoodijaz1999/clip-clip/releases/download/clips-1576974161589305566-1796051506/1J_oYUXdzbo_clip1.mp4",
+  "title": "Finally Special entry from Dubai 🤩 ||Surtaal Academy Musical Evening with Rajab Bhai 😍",
+  "hook": "Instagram ke viral bachey!",
+  "caption": "Surtaal Academy mein viral bachon se mulaqat! 🎵✨ #viral #trending #pakistan #music #vlog",
+  "n": 1,
+  "due": {
+   "facebook": "2026-11-30T15:11:53.639012+00:00"
+  },
+  "status": {
+   "facebook": "done"
+  },
+  "tries": {
+   "facebook": 1
+  }
+ },
+ {
+  "url": "https://github.com/dawoodijaz1999/clip-clip/releases/download/clips-1576974161589305566-1796051506/1J_oYUXdzbo_clip2.mp4",
+  "title": "Finally Special entry from Dubai 🤩 ||Surtaal Academy Musical Evening with Rajab Bhai 😍",
+  "hook": "Rajab bhai ka safar shuru",
+  "caption": "Raaste ka safar aur thori si masti! 🚗💨 #roadtrip #travel #fun #vlog #pakistan",
+  "n": 2,
+  "due": {
+   "facebook": "2026-11-30T17:11:53.639012+00:00"
+  },
+  "status": {
+   "facebook": "pending"
+  },
+  "tries": {
+   "facebook": 0
+  }
+ },
+ {
+  "url": "https://github.com/dawoodijaz1999/clip-clip/releases/download/clips-1576974161589305566-1796051506/1J_oYUXdzbo_clip3.mp4",
+  "title": "Finally Special entry from Dubai 🤩 ||Surtaal Academy Musical Evening with Rajab Bhai 😍",
+  "hook": "Dil cheerne wala gana",
+  "caption": "Yeh gana sun kar dil khush ho jaye ga! 🎶❤️ #desi #music #emotional #trending #vlog",
+  "n": 3,
+  "due": {
+   "facebook": "2026-11-30T19:11:53.639012+00:00"
+  },
+  "status": {
+   "facebook": "pending"
+  },
+  "tries": {
+   "facebook": 0
+  }
+ },
+ {
+  "url": "https://github.com/dawoodijaz1999/clip-clip/releases/download/clips-1576974161589305566-1796051506/1J_oYUXdzbo_clip4.mp4",
+  "title": "Finally Special entry from Dubai 🤩 ||Surtaal Academy Musical Evening with Rajab Bhai 😍",
+  "hook": "Event ke baad ka maza",
+  "caption": "Event khatam aur ab ghar wapsi ka safar! 🛣️✨ #vlog #friends #memories #pakistan #fun",
+  "n": 4,
+  "due": {
+   "facebook": "2026-11-30T21:11:53.639012+00:00"
+  },
+  "status": {
+   "facebook": "pending"
+  },
+  "tries": {
+   "facebook": 0
+  }
  }
 ]
