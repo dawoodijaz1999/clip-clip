@@ -28,6 +28,8 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # latest queue.json, not the commit the run was queued on (avoids double posts)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -68,8 +70,9 @@ jobs:
       - if: steps.check.outputs.has_work == 'true'
         uses: denoland/setup-deno@v2
       - if: steps.check.outputs.has_work == 'true'
+        timeout-minutes: 10  # Ubuntu mirrors sometimes hang; the next run retries
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          sudo apt-get -o Acquire::Retries=3 update -qq && sudo apt-get -o Acquire::Retries=3 install -y -qq ffmpeg fonts-dejavu-core
           pip install -q -r requirements.txt
       - if: steps.check.outputs.has_work == 'true'
         run: python clip.py

@@ -68,3 +68,7 @@ In daily personal use. Discord posting is tested live (PC mode, multiple videos)
 - 2026-11-27: Facebook via Make.com (Meta blocked developer registration: "device you don't usually use"). Make scenario 7215093 "Webhook -> Facebook Pages: Publish a Reel" (Page Viral Went, URL upload = video_url, Description = caption) is Active; bot posts JSON to MAKE_WEBHOOK_URL (secret). Per-platform timing GAP_HOURS: TikTok 0 (all drafts at once), Facebook 2 h. Simulated 0/2/4/6/8 h offline.
 - 2026-11-27: first real Facebook reel via Make (hm2lT-LUnSc clip 1, Make run Success, 38 s); clips 2-5 queued 2 h apart. TikTok: inbox upload of a 61 MiB clip stuck in PROCESSING_UPLOAD; later TikTok refused uploads with spam_risk_too_many_pending_share (about 5 unposted drafts per 24 h; tests count too). Uploads over 20 MB now go in 10 MB chunks; draft status is checked after upload.
 - 2026-11-27: TikTok inbox drafts turned off (posting.TIKTOK_DRAFTS = False) at the user's request; they upload and schedule clips themselves in TikTok Studio from the Discord links and captions. Facebook via Make unchanged. TikTok secrets kept, so drafts can be turned back on by setting TIKTOK_DRAFTS = True.
+
+## 2026-12-03
+- Double Facebook post (2026-11-30 clip 4): queued runs checked out the commit they were triggered on, so the second run read a stale queue.json. Checkout now uses ref: main.
+- A run hung 11+ min in apt-get (slow Ubuntu mirror). The install step now has a 10 min timeout and apt retries; a timed-out run leaves the link unlocked so the next run retries.
