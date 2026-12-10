@@ -1,21 +1,5 @@
 [
  {
-  "url": "https://github.com/dawoodijaz1999/clip-clip/releases/download/clips-1579548190993031180-1796665203/wiGf7N0ZCA0_clip2.mp4",
-  "title": "Pakistan’s Got Latent | EP 02 | Rajab Butt & Mathira Unfiltered",
-  "hook": "Chota DJ Rap On PGL",
-  "caption": "Chota DJ ne stage par aag laga di apni rap performance se! 🔥🎤 #PGL #PakistanGotLatent #ChotaDJ #RapBattle #RajabButt",
-  "n": 2,
-  "due": {
-   "facebook": "2026-12-07T19:40:11.392909+00:00"
-  },
-  "status": {
-   "facebook": "done"
-  },
-  "tries": {
-   "facebook": 1
-  }
- },
- {
   "url": "https://github.com/dawoodijaz1999/clip-clip/releases/download/clips-1579548190993031180-1796665203/wiGf7N0ZCA0_clip3.mp4",
   "title": "Pakistan’s Got Latent | EP 02 | Rajab Butt & Mathira Unfiltered",
   "hook": "Bewas Baap Ki Kahani",
@@ -265,10 +249,10 @@
    "facebook": "2026-12-10T20:59:31.967607+00:00"
   },
   "status": {
-   "facebook": "pending"
+   "facebook": "done"
   },
   "tries": {
-   "facebook": 0
+   "facebook": 1
   }
  },
  {
