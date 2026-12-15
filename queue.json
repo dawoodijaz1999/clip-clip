@@ -185,10 +185,10 @@
    "facebook": "2026-12-15T04:57:08.875052+00:00"
   },
   "status": {
-   "facebook": "pending"
+   "facebook": "done"
   },
   "tries": {
-   "facebook": 0
+   "facebook": 1
   }
  }
 ]
