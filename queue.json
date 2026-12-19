@@ -233,10 +233,10 @@
    "facebook": "2026-12-19T00:09:06.443140+00:00"
   },
   "status": {
-   "facebook": "pending"
+   "facebook": "done"
   },
   "tries": {
-   "facebook": 0
+   "facebook": 1
   }
  }
 ]
