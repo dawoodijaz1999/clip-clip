@@ -1,21 +1,5 @@
 [
  {
-  "url": "https://github.com/dawoodijaz1999/clip-clip/releases/download/clips-1583140574783869030-1797521352/drdwjlAEeEA_clip3.mp4",
-  "title": "Komal Threw shazi out of home at mid night😱Amma ki demand puri krdi😍",
-  "hook": "Amma Ki Khane Ki Demand",
-  "caption": "Amma ko achanak red chicken ki talab ho gayi! 🍗😋 #RajabFamily #FoodieAmma #PakistaniFood #DesiKhana #FunnyVlog",
-  "n": 3,
-  "due": {
-   "facebook": "2026-12-17T19:29:21.501791+00:00"
-  },
-  "status": {
-   "facebook": "done"
-  },
-  "tries": {
-   "facebook": 1
-  }
- },
- {
   "url": "https://github.com/dawoodijaz1999/clip-clip/releases/download/clips-1583140574783869030-1797521352/drdwjlAEeEA_clip4.mp4",
   "title": "Komal Threw shazi out of home at mid night😱Amma ki demand puri krdi😍",
   "hook": "25 Lakh Ka Offer Inkar",
@@ -201,10 +185,10 @@
    "facebook": "2026-12-20T20:36:42.058429+00:00"
   },
   "status": {
-   "facebook": "pending"
+   "facebook": "done"
   },
   "tries": {
-   "facebook": 0
+   "facebook": 1
   }
  }
 ]
