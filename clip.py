@@ -268,7 +268,7 @@ Rules:
 - Start at the beginning of a sentence, end after the punchline or reaction.
 - Clips must not overlap. Spread them across the whole video.
 
-TikTok Community Guidelines - these clips get removed, so rate them honestly:
+TikTok Community Guidelines and Facebook Community Standards - clips like these get removed or restrict the account, so rate them honestly:
 - violence, fights, physical harm, injuries, blood, accidents or medical procedures
 - dangerous acts or stunts (reckless driving, risky challenges), weapons, guns or fireworks misuse
 - smoking, vaping, alcohol, drugs, gambling or betting
@@ -278,6 +278,7 @@ TikTok Community Guidelines - these clips get removed, so rate them honestly:
 - hate speech, slurs, heavy swearing or abusive language
 - religious or political controversy, court/legal cases, police matters, scams or money schemes
 - private information on screen (phone numbers, addresses, ID cards)
+- misleading or shocking claims, fake news, or graphic/disturbing scenes
 
 For each clip return:
 - "start" and "end": seconds from the start of the audio (numbers).
