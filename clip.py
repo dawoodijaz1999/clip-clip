@@ -261,20 +261,35 @@ def _duration(path):
 
 PROMPT = """This is the audio of a Pakistani YouTube vlog (Urdu/Punjabi), titled "{title}", {mins} minutes long.
 
-Pick the {n} best moments to post as TikTok clips for a Pakistani audience.
+Pick up to {n} candidate moments to post as TikTok clips for a Pakistani audience.
 Rules:
 - Each clip is {min_len}-{max_len} seconds long and makes sense on its own.
 - Prefer funny, dramatic, emotional, surprising or argument moments.
 - Start at the beginning of a sentence, end after the punchline or reaction.
 - Clips must not overlap. Spread them across the whole video.
-- Skip moments with heavy swearing, sexual jokes, religious insults or court/legal case talk.
+
+TikTok Community Guidelines - these clips get removed, so rate them honestly:
+- violence, fights, physical harm, injuries, blood, accidents or medical procedures
+- dangerous acts or stunts (reckless driving, risky challenges), weapons, guns or fireworks misuse
+- smoking, vaping, alcohol, drugs, gambling or betting
+- sexual or suggestive talk or content, revealing outfits, kissing or romance focused on the body
+- minors (children) in risky, embarrassing or suggestive situations
+- bullying, humiliating or mocking someone's looks, disability, caste, religion or ethnicity
+- hate speech, slurs, heavy swearing or abusive language
+- religious or political controversy, court/legal cases, police matters, scams or money schemes
+- private information on screen (phone numbers, addresses, ID cards)
 
 For each clip return:
 - "start" and "end": seconds from the start of the audio (numbers).
 - "hook": one short line of text for the top of the video, Roman Urdu, max 28 characters, NO emoji, makes people want to watch (e.g. "Rajab ne yeh kya kar diya").
 - "caption": a TikTok caption in Roman Urdu with 4-6 hashtags (emoji allowed).
+- "policy_risk": "none", "low" or "high" for the guideline list above ("high" if any item clearly applies).
+- "score": 1-10, how well the clip will perform.
 
-Return only JSON: {{"clips": [{{"start": 0, "end": 0, "hook": "", "caption": ""}}]}}"""
+Return only JSON: {{"clips": [{{"start": 0, "end": 0, "hook": "", "caption": "", "policy_risk": "none", "score": 0}}]}}"""
+
+SAFE_RISKS = {"none", "low"}  # clips Gemini rates "high" for TikTok policy are dropped
+EXTRA_CANDIDATES = 3  # ask for a few more so dropped clips can be replaced
 
 
 def find_moments(src, title, duration, work):
@@ -306,7 +321,7 @@ def find_moments(src, title, duration, work):
         print("Gemini upload failed, using evenly spaced clips", file=sys.stderr, flush=True)
         return _evenly_spaced(title, duration)
 
-    prompt = PROMPT.format(title=title, mins=round(duration / 60), n=CLIPS_PER_VIDEO,
+    prompt = PROMPT.format(title=title, mins=round(duration / 60), n=CLIPS_PER_VIDEO + EXTRA_CANDIDATES,
                            min_len=MIN_LEN, max_len=MAX_LEN)
     last_err = None
     try:
@@ -345,19 +360,30 @@ def _clips_from_json(text):
 
 
 def _clean(raw, duration):
-    clips = []
-    for c in sorted(raw, key=lambda c: float(c.get("start", 0))):
+    """Drop policy-risky and broken clips, keep the best-scored non-overlapping ones, in video order."""
+    candidates = []
+    for c in raw:
+        if str(c.get("policy_risk", "none")).strip().lower() not in SAFE_RISKS:
+            print(f"Skipping clip at {c.get('start')}s: rated {c.get('policy_risk')} TikTok policy risk",
+                  file=sys.stderr, flush=True)
+            continue
         try:
             start, end = float(c["start"]), float(c["end"])
+            score = float(c.get("score", 5))
         except (KeyError, TypeError, ValueError):
             continue
         start = max(0.0, min(start, duration - MIN_LEN))
         end = min(max(end, start + MIN_LEN), start + MAX_LEN, duration)
-        if end - start < MIN_LEN - 1 or (clips and start < clips[-1]["end"]):
+        if end - start < MIN_LEN - 1:
             continue
         hook = _shorten(re.sub(r"[^\w\s?!.,'-]", "", str(c.get("hook", ""))), 32)
-        clips.append({"start": start, "end": end, "hook": hook, "caption": str(c.get("caption", "")).strip()})
-    return clips[:CLIPS_PER_VIDEO]
+        candidates.append({"start": start, "end": end, "hook": hook,
+                           "caption": str(c.get("caption", "")).strip(), "score": score})
+    clips = []
+    for c in sorted(candidates, key=lambda c: -c["score"]):
+        if len(clips) < CLIPS_PER_VIDEO and all(c["end"] <= k["start"] or c["start"] >= k["end"] for k in clips):
+            clips.append(c)
+    return sorted(clips, key=lambda c: c["start"])
 
 
 FALLBACK_HASHTAGS = "#viral #foryou #fyp #pakistan #trending"

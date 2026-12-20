@@ -72,3 +72,6 @@ In daily personal use. Discord posting is tested live (PC mode, multiple videos)
 ## 2026-12-03
 - Double Facebook post (2026-11-30 clip 4): queued runs checked out the commit they were triggered on, so the second run read a stale queue.json. Checkout now uses ref: main.
 - A run hung 11+ min in apt-get (slow Ubuntu mirror). The install step now has a 10 min timeout and apt retries; a timed-out run leaves the link unlocked so the next run retries.
+
+## 2026-12-20
+- TikTok policy filter: the Gemini prompt now lists TikTok Community Guideline risks (violence/injuries, dangerous acts, smoking/drugs/gambling, sexual content, minors at risk, bullying/hate/swearing, religious/political/legal controversy, private info) and asks for 8 candidates with policy_risk (none/low/high) and score. _clean drops "high" risk, then keeps the 5 best-scored non-overlapping clips in video order. Tested offline (2 risky + 1 overlapping dropped, 5 kept).
