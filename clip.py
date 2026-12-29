@@ -36,6 +36,10 @@ VIDEO_EXTS = {".mp4", ".mov", ".mkv", ".webm"}
 MAX_FILE_MB = 500
 DONE, FAIL, WORK = "✅", "❌", "⏳"
 WORKING_TEXT = "Working on it"
+RETRY_TEXT = "🔁 YouTube is temporarily blocking"
+MAX_TRIES = 3  # temporary YouTube errors are retried on the next runs before giving up
+TEMPORARY_ERRORS = ("Failed to extract any player response", "HTTP Error 403", "HTTP Error 429",
+                    "Sign in to confirm", "timed out", "Temporary failure in name resolution")
 LOCK_HOURS = 2  # a ⏳ older than this (crashed run) is retried
 CLIPS_PER_VIDEO = 5
 MIN_LEN, MAX_LEN = 30, 60
@@ -128,11 +132,13 @@ def pending_jobs():
     bot's "Working on it" reply is older than LOCK_HOURS (that run crashed).
     """
     msgs = _discord("GET", f"/channels/{_channel()}/messages?limit=50") or []
-    started = {}
+    started, retries = {}, {}
     for m in msgs:
         ref = (m.get("message_reference") or {}).get("message_id")
         if m["author"].get("bot") and ref and m.get("content", "").startswith(WORKING_TEXT):
             started[ref] = max(started.get(ref, _ts(m)), _ts(m))
+        if m["author"].get("bot") and ref and m.get("content", "").startswith(RETRY_TEXT):
+            retries[ref] = retries.get(ref, 0) + 1
     stale = datetime.now(timezone.utc) - timedelta(hours=LOCK_HOURS)
     jobs = []
     for m in reversed(msgs):
@@ -146,6 +152,7 @@ def pending_jobs():
         job = _job_from_message(m)
         if job:
             job["msg_id"] = m["id"]
+            job["retries"] = retries.get(m["id"], 0)
             jobs.append(job)
     return jobs
 
@@ -561,8 +568,14 @@ def process(job):
         _react(msg_id, DONE)
     except Exception as e:
         print(f"Failed {job['key']}: {e}", file=sys.stderr)
-        _say(f"{FAIL} {_error_text(e)}", reply_to=msg_id)
-        _react(msg_id, FAIL)
+        tries = job.get("retries", 0) + 1
+        if any(t in str(e) for t in TEMPORARY_ERRORS) and tries < MAX_TRIES:
+            # leave the message unmarked so the next run (about 10 minutes later) tries again
+            _say(f"{RETRY_TEXT} this video (try {tries}/{MAX_TRIES}). "
+                 f"I'll try again automatically in about 10 minutes - no need to resend.", reply_to=msg_id)
+        else:
+            _say(f"{FAIL} {_error_text(e)}", reply_to=msg_id)
+            _react(msg_id, FAIL)
     finally:
         _react(msg_id, WORK, remove=True)
         shutil.rmtree(work, ignore_errors=True)

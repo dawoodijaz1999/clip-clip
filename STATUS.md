@@ -75,3 +75,4 @@ In daily personal use. Discord posting is tested live (PC mode, multiple videos)
 
 ## 2026-12-20
 - Policy filter: the Gemini prompt now lists TikTok Community Guidelines + Facebook Community Standards risks (plus misleading/graphic content) (violence/injuries, dangerous acts, smoking/drugs/gambling, sexual content, minors at risk, bullying/hate/swearing, religious/political/legal controversy, private info) and asks for 8 candidates with policy_risk (none/low/high) and score. _clean drops "high" risk, then keeps the 5 best-scored non-overlapping clips in video order. Tested offline (2 risky + 1 overlapping dropped, 5 kept).
+- 2026-12-29: IqG-0De62Gg failed with "Failed to extract any player response" (second transient YouTube block after 2026-12-05). Temporary YouTube/network errors now leave the message unmarked with a "🔁 ... (try N/3)" reply so the next run retries; the 3rd failure gets the ❌. Tested offline.
