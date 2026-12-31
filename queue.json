@@ -249,10 +249,10 @@
    "facebook": "2026-12-31T15:24:39.937154+00:00"
   },
   "status": {
-   "facebook": "pending"
+   "facebook": "failed"
   },
   "tries": {
-   "facebook": 2
+   "facebook": 3
   }
  },
  {
