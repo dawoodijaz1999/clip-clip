@@ -233,10 +233,10 @@
    "facebook": "2027-01-01T23:04:29.461639+00:00"
   },
   "status": {
-   "facebook": "pending"
+   "facebook": "failed"
   },
   "tries": {
-   "facebook": 2
+   "facebook": 3
   }
  }
 ]
